@@ -12,8 +12,9 @@ understand each vulnerability class deeply enough to write exploitation code fro
 | `Authentication/` | Authentication vulnerabilities (enumeration, brute-force, 2FA, password reset) |
 | `Xss/`            | Cross-site scripting (reflected, stored, DOM, WAF bypass, contexts) |
 | `Ssrf/`           | Server-side request forgery (basic, filter bypass, blind) |
+| `Deserialization/` | Insecure deserialization (PHP/Java/.NET, gadget chains) |
 
-More topics (deserialization, access control, ...) will be added as I work through them.
+More topics (access control, XXE, ...) will be added as I work through them.
 
 ## Notes
 
