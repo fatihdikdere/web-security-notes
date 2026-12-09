@@ -58,12 +58,22 @@ Uygulama `127.0.0.1`, `localhost` engeller. Aşmak = **aynı yeri farklı yazmak
 
 Ek: büyük/küçük harf (`LOCALHOST`), engellenen kelimeyi çift URL-encode (`admin` → `admi%6e` → `admi%256e`).
 
+> **Lab çözümü (blacklist filter):** İKİ savunma vardı → host için `127.1` (veya decimal) ile `127.0.0.1`/`localhost` bypass + `admin` de bloklu olduğu için **double URL-encode**: `a` → `%2561` (çünkü `%25`=`%`, bir decode sonra `%61`, iki decode sonra `a`). Payload: `http://127.1/%2561dmin`. İki parser/decode katmanı uyumsuzluğu.
+
 ### 3b. Whitelist-based (beyaz liste)
 URL'nin **izinli domaini içermesi** şart. Aşmak = **URL parser'ı aldat** (gerçek host neresi?):
 - **`@` (credentials):** `http://izinli-domain@gerçek-hedef/` → `@`'dan önce kullanıcı adı, host sonrası. `http://stock.site@localhost/`
 - **`#` (fragment):** `http://localhost#izinli-domain` → `#` sonrası host'tan atılır
 - **Kombinasyon:** `http://localhost:80%23@stock.site/admin` (`%23`=`#`)
 - **Subdomain:** `http://izinli-domain.saldırgan.com`
+
+**userinfo = `username:password`** (URL'de `@`'dan önce, eski HTTP Basic Auth kalıntısı). Parser `@` öncesini anlamsız credential sayıp umursamaz, host diye `@` sonrasını okur — trick'in temeli bu.
+
+**Parser differential (URL parsing confusion):** Aynı URL'ye bakan İKİ kod var → **filtre** (host stock mi?) ve **fetcher** (asıl isteği atan `HttpClient`). Double-encoded `#` ile ikisini çeliştirirsin:
+- Filtre `%23`'ü düz harf sanar → `@`'a göre böler → host = **stock** (✅ geçer)
+- Fetcher bir decode daha yapar → `%23`→`#` → fragment başlar → host = **localhost** (içeri gider)
+
+> **Lab çözümü (whitelist filter):** `stockApi=http://localhost:80%2523@stock.weliketoshop.net/admin/delete?username=carlos`. `%2523`→`%23`→`#`. Tek/double encode'u decode katmanına göre deneyerek bul.
 
 ### 3c. Open redirection ile bypass
 Hem kara hem beyaz liste güçlüyse: **izinli domaindeki open-redirect**'i kullan.
@@ -72,7 +82,11 @@ stockApi=https://izinli-site/product/nextProduct?path=http://192.168.0.12:8080/a
 ```
 Sunucu izinli URL'ye gider (filtre memnun) → 302 redirect alır → iç hedefe **takip eder**.
 
-> Lab "filter bypass via open redirection": `/product/nextProduct?currentProductId=X&path=...` redirect'i.
+**Kritik:** İç URL'yi **doğrudan** SSRF parametresine koyma (filtre engeller). İzinli bir open-redirect endpoint'ine işaret et, onun `path` parametresini iç hedefe çevir — sunucu redirect'i takip eder.
+
+> **Lab çözümü (filter bypass via open redirection):** Önce open redirect'i bul (ürün sayfasındaki "next product" → `path=` param'ı keyfi URL'ye sektiriyor mu). Sonra zincirle: `stockApi=/product/nextProduct?currentProductId=X&path=http://192.168.0.12:8080/admin/delete?username=carlos`. Sunucu izinli nextProduct'ı çeker → 302 → iç admin'e takip eder.
+>
+> **Bulma sezgisi:** Redirect/`path`/`url`/`next` gibi parametre gör → keyfi bir yere yönlendiriyor mu diye dene-yanıl.
 
 ---
 
@@ -122,10 +136,10 @@ var resp = await httpClient.GetAsync(userProvidedUrl);
 ## Çözülen lab'lar
 - Basic SSRF against the local server
 - Basic SSRF against another back-end system (Intruder IP tarama)
-- (okundu) Circumventing defenses: blacklist / whitelist / open redirection
+- SSRF with blacklist-based input filter (127.1 + `%2561dmin` double-encode)
+- SSRF with whitelist-based input filter (parser differential, `%2523@`)
+- SSRF with filter bypass via open redirection (nextProduct `path` zincirleme)
 
-## Sıradaki
-- [ ] SSRF with blacklist-based input filter (lab)
-- [ ] SSRF with whitelist-based input filter (lab)
-- [ ] SSRF with filter bypass via open redirection (lab)
+## Sıradaki (opsiyonel)
 - [ ] Blind SSRF with Burp Collaborator
+- [ ] Blind SSRF with Shellshock exploitation
