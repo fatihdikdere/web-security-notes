@@ -14,8 +14,10 @@ understand each vulnerability class deeply enough to write exploitation code fro
 | `Ssrf/`           | Server-side request forgery (basic, filter bypass, blind) |
 | `Deserialization/` | Insecure deserialization (PHP/Java/.NET, gadget chains) |
 | `CommandInjection/` | OS command injection (simple, blind time/OAST) |
+| `PathTraversal/`   | File path traversal (bypasses, encoding, null byte) |
+| `Ssti/`            | Server-side template injection (ERB, Jinja2, Razor) |
 
-More topics (path traversal, SSTI, XXE, ...) will be added as I work through them.
+More topics (XXE, file upload, access control, ...) will be added as I work through them.
 
 ## Notes
 
