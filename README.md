@@ -13,8 +13,9 @@ understand each vulnerability class deeply enough to write exploitation code fro
 | `Xss/`            | Cross-site scripting (reflected, stored, DOM, WAF bypass, contexts) |
 | `Ssrf/`           | Server-side request forgery (basic, filter bypass, blind) |
 | `Deserialization/` | Insecure deserialization (PHP/Java/.NET, gadget chains) |
+| `CommandInjection/` | OS command injection (simple, blind time/OAST) |
 
-More topics (access control, XXE, ...) will be added as I work through them.
+More topics (path traversal, SSTI, XXE, ...) will be added as I work through them.
 
 ## Notes
 
