@@ -17,8 +17,9 @@ understand each vulnerability class deeply enough to write exploitation code fro
 | `PathTraversal/`   | File path traversal (bypasses, encoding, null byte) |
 | `Ssti/`            | Server-side template injection (ERB, Jinja2, Razor) |
 | `Xxe/`             | XML external entity (files, SSRF, blind, XInclude) |
+| `FileUpload/`      | File upload (web shell RCE, extension/content-type bypass) |
 
-More topics (file upload, CSRF, access control, ...) will be added as I work through them.
+More topics (CSRF, access control, ...) will be added as I work through them.
 
 ## Notes
 
