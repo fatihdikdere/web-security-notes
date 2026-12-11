@@ -3,6 +3,9 @@ out.txt
 *.log
 scratch/
 
+# Personal local-only notes (not shared)
+GIT_NOTES.md
+
 # Python
 __pycache__/
 *.py[cod]
