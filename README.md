@@ -16,8 +16,9 @@ understand each vulnerability class deeply enough to write exploitation code fro
 | `CommandInjection/` | OS command injection (simple, blind time/OAST) |
 | `PathTraversal/`   | File path traversal (bypasses, encoding, null byte) |
 | `Ssti/`            | Server-side template injection (ERB, Jinja2, Razor) |
+| `Xxe/`             | XML external entity (files, SSRF, blind, XInclude) |
 
-More topics (XXE, file upload, access control, ...) will be added as I work through them.
+More topics (file upload, CSRF, access control, ...) will be added as I work through them.
 
 ## Notes
 
