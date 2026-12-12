@@ -18,6 +18,7 @@ understand each vulnerability class deeply enough to write exploitation code fro
 | `Ssti/`            | Server-side template injection (ERB, Jinja2, Razor) |
 | `Xxe/`             | XML external entity (files, SSRF, blind, XInclude) |
 | `FileUpload/`      | File upload (web shell RCE, extension/content-type bypass) |
+| `WebLlm/`          | Web LLM attacks (excessive agency, prompt injection) |
 
 More topics (CSRF, access control, ...) will be added as I work through them.
 
