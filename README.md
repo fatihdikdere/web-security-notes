@@ -19,8 +19,10 @@ understand each vulnerability class deeply enough to write exploitation code fro
 | `Xxe/`             | XML external entity (files, SSRF, blind, XInclude) |
 | `FileUpload/`      | File upload (web shell RCE, extension/content-type bypass) |
 | `WebLlm/`          | Web LLM attacks (excessive agency, prompt injection) |
+| `Csrf/`            | CSRF (token/SameSite/Referer bypasses, PoC) |
 
-More topics (CSRF, access control, ...) will be added as I work through them.
+
+More topics (access control, business logic, ...) will be added as I work through them.
 
 ## Notes
 
