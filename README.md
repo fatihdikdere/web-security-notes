@@ -20,7 +20,7 @@ understand each vulnerability class deeply enough to write exploitation code fro
 | `FileUpload/`      | File upload (web shell RCE, extension/content-type bypass) |
 | `WebLlm/`          | Web LLM attacks (excessive agency, prompt injection) |
 | `Csrf/`            | CSRF (token/SameSite/Referer bypasses, PoC) |
-
+| `PrototypePollution/` | Prototype pollution (source/gadget/sink, DOM XSS, sanitizer bypass) |
 
 More topics (access control, business logic, ...) will be added as I work through them.
 
