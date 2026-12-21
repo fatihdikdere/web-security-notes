@@ -139,6 +139,19 @@ POP chain: bu method'ların içindeki tehlikeli çağrıları (`system`, `file_p
 
 ---
 
+## Çalışır örnekler (`Examples/`)
+`php <dosya>` ile çalıştır. PHP sürümü davranışı değiştirir (type juggling PHP8'de kısmen kapalı).
+| Dosya | Gösterdiği |
+|-------|-----------|
+| `type_juggling.php` | `==` vs `===` loose comparison auth bypass |
+| `magic_hash.php` | `0e...` hash collision (`==` ile eşit) — PHP8'de de geçerli |
+| `strcmp_bypass.php` | `strcmp(array,...)` NULL → bypass (PHP<8); PHP8'de TypeError |
+| `pop_chain.php` | `unserialize` + `__destruct` ile webshell yazma |
+
+> `pop_chain.php` çalışınca `shell.php`/`app.log` oluşturur → `rm shell.php app.log` ile temizle.
+
+---
+
 ## Kaynaklar
 - TryHackMe — Source Code Review: PHP, Web Frameworks: Code Review
 - PHP manual — security + `unserialize`/`==` davranışı
