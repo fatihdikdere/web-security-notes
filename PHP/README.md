@@ -161,6 +161,7 @@ gerçek HTTP isteğiyle tetiklenen senaryolar. Her klasörün kendi `README.md`'
 | Klasör | Gösterdiği |
 |--------|-----------|
 | `pop_chain_rce/` | `session` cookie → `unserialize()` → `__destruct` gadget ile arbitrary file write → webshell RCE |
+| `lfi_to_rce/` | `?page=` → doğrulamasız `include()` + `User-Agent` log poisoning → RCE |
 
 ---
 
