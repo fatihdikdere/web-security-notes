@@ -152,6 +152,18 @@ POP chain: bu method'ların içindeki tehlikeli çağrıları (`system`, `file_p
 
 ---
 
+## Uçtan uca lab'lar (`Labs/`)
+`Examples/` tek dosyalık kavramsal demolar; `Labs/` ise bir "vulnerable server"
+(`php -S` ile ayağa kalkan) + ayrı bir `exploit.php` client script'inden oluşan,
+gerçek HTTP isteğiyle tetiklenen senaryolar. Her klasörün kendi `README.md`'si
+çalıştırma adımlarını ve fix'i içerir.
+
+| Klasör | Gösterdiği |
+|--------|-----------|
+| `pop_chain_rce/` | `session` cookie → `unserialize()` → `__destruct` gadget ile arbitrary file write → webshell RCE |
+
+---
+
 ## Kaynaklar
 - TryHackMe — Source Code Review: PHP, Web Frameworks: Code Review
 - PHP manual — security + `unserialize`/`==` davranışı
