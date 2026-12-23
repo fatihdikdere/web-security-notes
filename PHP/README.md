@@ -154,13 +154,14 @@ POP chain: bu method'ların içindeki tehlikeli çağrıları (`system`, `file_p
 
 ## Uçtan uca lab'lar (`Labs/`)
 `Examples/` tek dosyalık kavramsal demolar; `Labs/` ise bir "vulnerable server"
-(`php -S` ile ayağa kalkan) + ayrı bir `exploit.php` client script'inden oluşan,
-gerçek HTTP isteğiyle tetiklenen senaryolar. Her klasörün kendi `README.md`'si
-çalıştırma adımlarını ve fix'i içerir.
+(`php -S` ile ayağa kalkan) + ayrı bir exploit client script'inden (`exploit.php`
+veya `exploit.py`) oluşan, gerçek HTTP isteğiyle tetiklenen senaryolar. Her
+klasörün kendi `README.md`'si çalıştırma adımlarını ve fix'i içerir.
 
 | Klasör | Gösterdiği |
 |--------|-----------|
 | `pop_chain_rce/` | `session` cookie → `unserialize()` → `__destruct` gadget ile arbitrary file write → webshell RCE |
+| `lfi_to_rce/` | `?page=` → doğrulamasız `include()` + `User-Agent` log poisoning → RCE |
 
 ---
 
