@@ -9,6 +9,7 @@ understand each vulnerability class deeply enough to write exploitation code fro
 | Folder            | Topic |
 |-------------------|-------|
 | `Authentication/` | Authentication vulnerabilities (enumeration, brute-force, 2FA, password reset) |
+| `Capstone/`        | Zincirleme senaryolar (birden fazla zafiyeti tek exploit'te birleştirme) |
 | `CommandInjection/` | OS command injection (simple, blind time/OAST) |
 | `Csrf/`            | CSRF (token/SameSite/Referer bypasses, PoC) |
 | `Deserialization/` | Insecure deserialization (PHP/Java/.NET, gadget chains) |

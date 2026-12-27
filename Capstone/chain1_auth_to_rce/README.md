@@ -15,7 +15,7 @@ bağlamak gerekiyor. OSWE'nin asıl sınadığı beceri.
 
 ## Çalıştırma
 ```bash
-cd PHP/Labs/capstone
+cd Capstone/chain1_auth_to_rce
 php -S localhost:8000          # 1. terminal
 python3 exploit.py id          # 2. terminal, pip install requests
 ```
@@ -39,7 +39,3 @@ curl "localhost:8000/shell.php?c=id"
 ```bash
 rm -f shell.php
 ```
-
-## Sıradaki capstone fikirleri
-- weak token (reset) → auth bypass → LFI→RCE
-- SQLi → kimlik bilgisi sız → PostgreSQL COPY FROM PROGRAM RCE
