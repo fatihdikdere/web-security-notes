@@ -162,6 +162,7 @@ klasörün kendi `README.md`'si çalıştırma adımlarını ve fix'i içerir.
 |--------|-----------|
 | `pop_chain_rce/` | `session` cookie → `unserialize()` → `__destruct` gadget ile arbitrary file write → webshell RCE |
 | `lfi_to_rce/` | `?page=` → doğrulamasız `include()` + `User-Agent` log poisoning → RCE |
+| `capstone/` | Zincir: magic-hash auth bypass → object injection → webshell RCE (tek script) |
 
 ---
 
