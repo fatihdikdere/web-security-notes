@@ -80,6 +80,16 @@ Ezber payload çalışmaz; WAF known-bad'leri bilir. Mantık: **"Neyi bloklamıy
 - iframe genişliği değişir → içteki body resize → `onresize=print()` tetiklenir
 - ⚠️ Payload sonuna **fazladan `/` koyma** → `print()/` geçersiz JS, çalışmaz
 
+### 4b. Blacklist / birebir string filtresi (case + backtick)
+Filtre **tam string** arıyorsa (`onerror`, `alert(`), aynı semantiği farklı sözdizimiyle yaz — browser esnek yorumlar, filtre kalıbı kaçırır.
+```
+<img src=1 oNeRror=alert`1`>
+```
+- **`oNeRror` (case):** filtre `onerror`'u case-sensitive arıyor; HTML attribute adları **case-insensitive** → browser çalıştırır, filtre göremez.
+- **`alert\`1\`` (backtick):** filtre `alert(`'ı arıyor; JS **tagged template literal** ile `alert\`1\`` = `alert("1")` → parantezsiz çağrı. `1`'in önünde ve sonunda birer backtick.
+- Diğer varyantlar: farklı tag (`<svg onload=...>`, `<body onload=...>`), nadir event handler.
+- **Ders:** blacklist + birebir eşleştirme zayıf; case/backtick/alternatif syntax ile aşılır. (WebSocket chat XSS lab'ında çalıştı — her denemede ban için `X-Forwarded-For` değiştir.)
+
 ---
 
 ## 5. DOM-based XSS — source → sink
