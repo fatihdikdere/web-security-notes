@@ -9,7 +9,7 @@ Her alt klasör kendi vulnerable server + exploit script + `README.md` ile gelir
 | Klasör | Zincir |
 |--------|--------|
 | `chain1_auth_to_rce/` | Magic-hash auth bypass → PHP object injection → webshell RCE |
+| `chain2_sqli_to_rce/` | SQLi → credential dump → stacked query + PostgreSQL COPY FROM PROGRAM RCE |
 
 ## Sıradaki capstone fikirleri
 - Weak token (reset) → auth bypass → LFI → RCE
-- SQLi → kimlik bilgisi sız → PostgreSQL COPY FROM PROGRAM RCE
