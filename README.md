@@ -22,6 +22,7 @@ understand each vulnerability class deeply enough to write exploitation code fro
 | `Sqli/`           | SQL injection (PortSwigger Web Security Academy labs) |
 | `Ssrf/`           | Server-side request forgery (basic, filter bypass, blind) |
 | `Ssti/`            | Server-side template injection (ERB, Jinja2, Razor) |
+| `VulnHub/`         | VulnHub gerçek makine çözümleri (end-to-end exploit chain'leri) |
 | `WeakRandomness/`  | Weak random tokens (PRNG/CSPRNG, predictable seed, session/reset prediction) |
 | `WebLlm/`          | Web LLM attacks (excessive agency, prompt injection) |
 | `WebSockets/`      | WebSocket attacks (message manipulation, handshake, CSWSH, WS→injection) |
